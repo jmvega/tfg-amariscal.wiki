@@ -11,6 +11,7 @@ Tras iniciar e instalar Ubuntu, habilitamos SSH para poder conectarse remotament
 
 ### Configuramos VNC para poder acceder a la placa con sesión gráfica
 
+<pre>
 sudo apt install tigervnc-standalone-server
 
 vncpasswd
@@ -18,6 +19,7 @@ vncpasswd
 cd ~/.vnc 
 
 sudo vim xstartup
+</pre>
 
 <pre>
 !/bin/sh
@@ -30,6 +32,7 @@ xsetroot -solid grey
 gnome-session &
 </pre>
 
+<pre>
 sudo chmod 755 ~/.vnc/xstartup
 
 ls -al /home/alvaro/.Xresources
@@ -37,10 +40,13 @@ ls -al /home/alvaro/.Xresources
 touch /home/alvaro/.Xresources
 
 cd /etc/systemd/system
-
-sudo vim vncserver@.service
+</pre>
 
 <pre>
+sudo vim vncserver@.service
+</pre>
+
+
 [Unit]
 Description=Start TigerVNC Server at startup
 After=syslog.target network.target
@@ -59,24 +65,30 @@ ExecStop=/usr/bin/vncserver -kill :%i
 WantedBy=multi-user.target
 </pre>
 
+<pre>
 sudo vim /etc/vnc.conf
+</pre>
+
 <pre>
 localhost = "no";
 </pre>
 
+<pre>
 sudo vim /etc/gdm3/custom.conf
+</pre>
+
 <pre>
 AutomaticLoginEnable=true
 AutomaticLogin=alvaro
 </pre>
 
+<pre>
 sudo systemctl daemon-reload 
-
 sudo systemctl enable vncserver@1
-
 sudo systemctl start vncserver@1 
+</pre>
 
-Utilizando Remmina nos conectamos 192.168.1.XXX:5901
+Utilizando Remmina nos conectamos a 192.168.1.XXX:5901
 
 Fuente: https://forums.developer.nvidia.com/t/how-to-setup-tigervnc-on-jetson-nano/174244
 
