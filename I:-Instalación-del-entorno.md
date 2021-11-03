@@ -100,12 +100,51 @@ python3 setup.py install --user
 pip3 install 'pillow<7'
 </pre>
 
-Probamos la detección de gestos del siguiente repositorio: https://github.com/NVIDIA-AI-IOT/trt_pose
+### Instalación de Nvidia TensorRT
+
+<pre>
+os="ubuntuxx04"
+tag="cudax.x-trt8.x.x.x-yyyymmdd"
+sudo dpkg -i nv-tensorrt-repo-${os}-${tag}_1-1_amd64.deb
+sudo apt-key add /var/nv-tensorrt-repo-${os}-${tag}/7fa2af80.pub
+sudo apt-get update
+sudo apt-get install tensorrt
+sudo apt-get install python3-libnvinfer-dev
+sudo apt-get install uff-converter-tf
+sudo apt-get install onnx-graphsurgeon
+</pre>
+
+Verificamos que se instaló correctamente:
+
+<pre>
+dpkg -l | grep TensorRT
+</pre>
+
+### Instalación de torch2rt
+Se trata de un conversor de PyTorch a TensorRT
+
+<pre>
+git clone https://github.com/NVIDIA-AI-IOT/torch2trt
+cd torch2trt
+sudo python setup.py install --plugins
+</pre>
+
+
+### Probar estimación de posición humana mediante NVIDIA TensorRT:
+
+https://github.com/NVIDIA-AI-IOT/trt_pose
+
+
+
 
 ### Configuración de la camara CSI
+<pre>
 git clone https://github.com/NVIDIA-AI-IOT/jetcam
 cd jetcam
 sudo python3 setup.py install
+</pre>
+
+### Probar cámara
 
 <pre>
 rom jetcam.csi_camera import CSICamera
@@ -114,5 +153,8 @@ camera = CSICamera(width=224, height=224, capture_width=1080, capture_height=720
 </pre>
 
 
-# Probar un modelo preentrenado de un coche autónomo capaz de seguir una carretera
+### Probar un modelo preentrenado de un coche autónomo capaz de seguir una carretera
+
+Se trata de un notebook en Python
+
 https://github.com/NVIDIA-AI-IOT/jetracer
