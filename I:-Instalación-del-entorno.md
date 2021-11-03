@@ -1,0 +1,118 @@
+# Nvidia Jetson Nano
+![](https://m.media-amazon.com/images/I/51jt-o2nDAL._AC_SL1000_.jpg)
+
+Descargamos la imagen de Ubuntu 18 para Jetson Nano:
+
+https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit#write
+
+La cargamos es la tarjeta SD con el programa BalenaEtcher
+
+Tras iniciar e instalar Ubuntu, habilitamos SSH para poder conectarse remotamente a la placa.
+
+### Configuramos VNC para poder acceder a la placa con sesión gráfica
+
+sudo apt install tigervnc-standalone-server
+
+vncpasswd
+
+cd ~/.vnc 
+
+sudo vim xstartup
+
+<pre>
+!/bin/sh
+export XDG_RUNTIME_DIR=/run/user/1000
+export XKL_XMODMAP_DISABLE=1
+unset SESSION_MANAGER
+unset DBUS_SESSION_BUS_ADDRESS
+xrdb /home/alvaro/.Xresources
+xsetroot -solid grey
+gnome-session &
+</pre>
+
+sudo chmod 755 ~/.vnc/xstartup
+
+ls -al /home/alvaro/.Xresources
+
+touch /home/alvaro/.Xresources
+
+cd /etc/systemd/system
+
+sudo vim vncserver@.service
+
+<pre>
+[Unit]
+Description=Start TigerVNC Server at startup
+After=syslog.target network.target
+
+[Service]
+Type=forking
+User=alvaro
+Group=alvaro
+WorkingDirectory=/home/alvaro
+PIDFile=/home/alvaro/.vnc/%H:%i.pid
+ExecStartPre=-/usr/bin/vncserver -kill :%i > /dev/null 2>&1
+ExecStart=/usr/bin/vncserver :%i -depth 24 -geometry 1920x1080 -nolisten tcp
+ExecStop=/usr/bin/vncserver -kill :%i
+
+[Install]
+WantedBy=multi-user.target
+</pre>
+
+sudo vim /etc/vnc.conf
+<pre>
+localhost = "no";
+</pre>
+
+sudo vim /etc/gdm3/custom.conf
+<pre>
+AutomaticLoginEnable=true
+AutomaticLogin=alvaro
+</pre>
+
+sudo systemctl daemon-reload 
+
+sudo systemctl enable vncserver@1
+
+sudo systemctl start vncserver@1 
+
+Utilizando Remmina nos conectamos 192.168.1.XXX:5901
+
+Fuente: https://forums.developer.nvidia.com/t/how-to-setup-tigervnc-on-jetson-nano/174244
+
+### Instalación de PyTorch
+
+<pre>
+wget https://nvidia.box.com/shared/static/p57jwntv436lfrd78inwl7iml6p13fzh.whl -O  torch-1.10.0-cp36-cp36m-linux_aarch64.whl
+sudo apt-get install python3-pip libopenblas-base libopenmpi-dev 
+pip3 install Cython
+pip3 install numpy  torch-1.10.0-cp36-cp36m-linux_aarch64.whl
+</pre>
+
+
+### Instalación de TorchVision
+<pre>
+sudo apt-get install libjpeg-dev zlib1g-dev libpython3-dev libavcodec-dev libavformat-dev libswscale-dev
+git clone --branch <version> https://github.com/pytorch/vision torchvision
+cd torchvision
+export BUILD_VERSION=0.x.0  # where 0.x.0 is the torchvision version  
+python3 setup.py install --user
+pip3 install 'pillow<7'
+</pre>
+
+Probamos la detección de gestos del siguiente repositorio: https://github.com/NVIDIA-AI-IOT/trt_pose
+
+### Configuración de la camara CSI
+git clone https://github.com/NVIDIA-AI-IOT/jetcam
+cd jetcam
+sudo python3 setup.py install
+
+<pre>
+rom jetcam.csi_camera import CSICamera
+
+camera = CSICamera(width=224, height=224, capture_width=1080, capture_height=720, capture_fps=30)
+</pre>
+
+
+# Probar un modelo preentrenado de un coche autónomo capaz de seguir una carretera
+https://github.com/NVIDIA-AI-IOT/jetracer
