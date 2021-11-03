@@ -46,7 +46,7 @@ cd /etc/systemd/system
 sudo vim vncserver@.service
 </pre>
 
-
+<pre>
 [Unit]
 Description=Start TigerVNC Server at startup
 After=syslog.target network.target
