@@ -113,7 +113,7 @@ pip3 install 'pillow<7'
 </pre>
 
 ### Comprobación instalación de Nvidia TensorRT
-![](resources/ValidateTensorRT.png)
+![](/resources/ValidateTensorRT.png)
 
 ### Instalación de torch2rt
 Se trata de un conversor de PyTorch a TensorRT
