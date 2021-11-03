@@ -112,25 +112,8 @@ python3 setup.py install --user
 pip3 install 'pillow<7'
 </pre>
 
-### Instalación de Nvidia TensorRT
-
-<pre>
-os="ubuntuxx04"
-tag="cudax.x-trt8.x.x.x-yyyymmdd"
-sudo dpkg -i nv-tensorrt-repo-${os}-${tag}_1-1_amd64.deb
-sudo apt-key add /var/nv-tensorrt-repo-${os}-${tag}/7fa2af80.pub
-sudo apt-get update
-sudo apt-get install tensorrt
-sudo apt-get install python3-libnvinfer-dev
-sudo apt-get install uff-converter-tf
-sudo apt-get install onnx-graphsurgeon
-</pre>
-
-Verificamos que se instaló correctamente:
-
-<pre>
-dpkg -l | grep TensorRT
-</pre>
+### Comprobación instalación de Nvidia TensorRT
+![](resources/ValidateTensorRT.png)
 
 ### Instalación de torch2rt
 Se trata de un conversor de PyTorch a TensorRT
