@@ -112,8 +112,11 @@ python3 setup.py install --user
 pip3 install 'pillow<7'
 </pre>
 
-### Comprobación instalación de Nvidia TensorRT
-![](/resources/ValidateTensorRT.png)
+### Verificación instalación de PyTorch y TorchVision
+![](https://raw.githubusercontent.com/jmvega/tfg-amariscal/main/resources/ValidateTensorRT.png)
+
+### Verificación instalación de Nvidia TensorRT
+![](https://raw.githubusercontent.com/jmvega/tfg-amariscal/main/resources/ValidateTensorRT.png)
 
 ### Instalación de torch2rt
 Se trata de un conversor de PyTorch a TensorRT
