@@ -113,7 +113,7 @@ pip3 install 'pillow<7'
 </pre>
 
 ### Verificación instalación de PyTorch y TorchVision
-![](https://raw.githubusercontent.com/jmvega/tfg-amariscal/main/resources/ValidateTensorRT.png)
+![](https://raw.githubusercontent.com/jmvega/tfg-amariscal/main/resources/TorchInstallation.png)
 
 ### Verificación instalación de Nvidia TensorRT
 ![](https://raw.githubusercontent.com/jmvega/tfg-amariscal/main/resources/ValidateTensorRT.png)
