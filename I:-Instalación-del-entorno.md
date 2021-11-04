@@ -127,11 +127,9 @@ sudo python setup.py install --plugins
 ### Configuración y prueba de la cámara CSI IMX219-77
 ![](https://m.media-amazon.com/images/I/71u6OTpWatL._AC_SX450_.jpg)
 
-Según especificaciones de la siguiente [página](https://www.seeedstudio.com/IMX219-77-Camera-77-FOV-Applicable-for-Jetson-Nano-p-4608.html):
-La cámara alcanza 30 fps para resolución QSXGA (2560x2048).
+Según especificaciones de la siguiente [página](https://www.seeedstudio.com/IMX219-77-Camera-77-FOV-Applicable-for-Jetson-Nano-p-4608.html), la cámara alcanza 30 fps para resolución QSXGA (2560x2048).
 
-Según especificaciones de la siguiente [página](https://botland.store/nvidia/16894-arducam-imx219-8mpx-14camera-for-nvidia-jetson-nano-m12-noir-arducam-b0187-5904422345112.html):
-La cámara alcanza 30 fps para 8 Mpx, 60 fps para 1920x1080 y 180 fps para 1280x720.
+Según especificaciones de la siguiente [página](https://botland.store/nvidia/16894-arducam-imx219-8mpx-14camera-for-nvidia-jetson-nano-m12-noir-arducam-b0187-5904422345112.html), la cámara alcanza 30 fps para 8 Mpx, 60 fps para 1920x1080 y 180 fps para 1280x720.
 
 Con el siguiente comando, que viene ya preinstalado, vemos la cámara en resolución 1920x1080:
 <pre>
