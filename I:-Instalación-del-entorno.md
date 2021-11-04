@@ -136,8 +136,12 @@ Y obtenemos la siguiente imagen:
 
 ![](https://raw.githubusercontent.com/jmvega/tfg-amariscal/main/resources/imageCSICamera.jpg)
 
-Observamos que el video es muy fluido, en el fichero outNvgstacpture.txt hemos almacenado la salida de dicho comando:
+Observamos que el video es muy fluido, en el fichero [outNvgstacpture.txt](https://github.com/jmvega/tfg-amariscal/blob/main/outNvgstacpture.txt) hemos almacenado la salida de dicho comando:
 <pre>
+bitrate = 4000000
+Encoder Profile = High
+Encoder control-rate = 1
+Encoder EnableTwopassCBR = 0
 Output Stream W = 1920 H = 1080 
 Frame Rate = 120.000005 
 </pre>
@@ -150,11 +154,18 @@ Clonamos el siguiente [repositorio](https://github.com/JetsonHacksNano/CSI-Camer
 
 [simpleCameraOpenCV.py](https://github.com/jmvega/tfg-amariscal/blob/main/simpleCameraOpenCV.py)
 
-En este programa se está utilizando OpenCV para capturar la imagen de la cámara. Observamos que el vídeo igual de fluido que con el comando, pero con un cierto delay. 
+En este programa se está utilizando OpenCV para capturar la imagen de la cámara. Observamos que el vídeo igual de fluido que con el comando, pero con un cierto delay. La salida del comando indica lo [siguiente](https://github.com/jmvega/tfg-amariscal/blob/main/outCameraOpenCV.txt):
+<pre>
+Output Stream W = 1920 H = 1080
+Frame Rate = 120.000005 
+</pre>
+
+Como vemos, no aparecen las líneas de encoder y bitrate.
+
 
 Seguimos investigando para capturar la imagen desde Python sin ese delay.
 
-En el siguiente [repositorio ](https://github.com/dusty-nv/jetson-inference) se encuentran diversos ejemplos de Deep Learning para la Nvidia Jetson Nano, recorremos el repo y vemos en la ruta python/examples el fichero [imagenet.py](https://github.com/dusty-nv/jetson-inference/blob/master/python/examples/imagenet.py). Se trata de un programa para reconocer animales y clasificarlos con un porcentaje de acierto, para ello captura la imagen de una cámara CSI.
+En el siguiente [repositorio](https://github.com/dusty-nv/jetson-inference) se encuentran diversos ejemplos de Deep Learning para la Nvidia Jetson Nano, recorremos el repo y vemos en la ruta python/examples el fichero [imagenet.py](https://github.com/dusty-nv/jetson-inference/blob/master/python/examples/imagenet.py). Se trata de un programa para reconocer animales y clasificarlos con un porcentaje de acierto, para ello captura la imagen de una cámara CSI.
 Modificamos dicho archivo para eliminar la detección, solo queremos capturar la imagen.
 
 Dicho fichero es el siguiente [simpleCameraNvidia.py](https://github.com/jmvega/tfg-amariscal/blob/main/simpleCameraNvidia.py)
