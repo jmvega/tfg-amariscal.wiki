@@ -124,8 +124,6 @@ cd torch2trt
 sudo python setup.py install --plugins
 </pre>
 
-
-
 ### Configuración y prueba de la cámara CSI IMX219-77
 ![](https://m.media-amazon.com/images/I/71u6OTpWatL._AC_SX450_.jpg)
 
@@ -148,9 +146,7 @@ Vemos que aparentemente el frame rate es 120 fps.
 
 A continuación queremos tener acceso a la cámara desde Python y no desde un comando de terminal
 
-Clonamos el siguiente [repositoio](https://github.com/JetsonHacksNano/CSI-Camera):
-
-y ejecutamos el fichero [simple_camera.py](https://github.com/JetsonHacksNano/CSI-Camera/blob/master/simple_camera.py)
+Clonamos el siguiente [repositoio](https://github.com/JetsonHacksNano/CSI-Camera) y ejecutamos el fichero [simple_camera.py](https://github.com/JetsonHacksNano/CSI-Camera/blob/master/simple_camera.py)
 
 [simpleCameraOpenCV.py](https://github.com/jmvega/tfg-amariscal/blob/main/simpleCameraOpenCV.py)
 
@@ -161,8 +157,7 @@ Seguimos investigando para capturar la imagen desde Python sin ese delay.
 En el siguiente [repositorio ](https://github.com/dusty-nv/jetson-inference) se encuentran diversos ejemplos de Deep Learning para la Nvidia Jetson Nano, recorremos el repo y vemos en la ruta python/examples el fichero imagenet.py. Se trata de un programa para reconocer animales y clasificarlos con un porcentaje de acierto, para ello captura la imagen de una cámara CSI.
 Modificamos dicho archivo para eliminar la detección, solo queremos capturar la imagen.
 
-Dicho fichero es el siguiente: 
-[simpleCameraNvidia.py](https://github.com/jmvega/tfg-amariscal/blob/main/simpleCameraNvidia.py)
+Dicho fichero es el siguiente [simpleCameraNvidia.py](https://github.com/jmvega/tfg-amariscal/blob/main/simpleCameraNvidia.py)
 
 Para poder ejecutarlo necesitamos compilar el proyecto jetson-inference:
 
