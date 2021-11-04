@@ -146,7 +146,7 @@ Vemos que aparentemente el frame rate es 120 fps.
 
 A continuación queremos tener acceso a la cámara desde Python y no desde un comando de terminal
 
-Clonamos el siguiente [repositoio](https://github.com/JetsonHacksNano/CSI-Camera) y ejecutamos el fichero [simple_camera.py](https://github.com/JetsonHacksNano/CSI-Camera/blob/master/simple_camera.py)
+Clonamos el siguiente [repositorio](https://github.com/JetsonHacksNano/CSI-Camera) y ejecutamos el fichero [simple_camera.py](https://github.com/JetsonHacksNano/CSI-Camera/blob/master/simple_camera.py)
 
 [simpleCameraOpenCV.py](https://github.com/jmvega/tfg-amariscal/blob/main/simpleCameraOpenCV.py)
 
