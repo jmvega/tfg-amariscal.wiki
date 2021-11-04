@@ -154,7 +154,7 @@ En este programa se está utilizando OpenCV para capturar la imagen de la cámar
 
 Seguimos investigando para capturar la imagen desde Python sin ese delay.
 
-En el siguiente [repositorio ](https://github.com/dusty-nv/jetson-inference) se encuentran diversos ejemplos de Deep Learning para la Nvidia Jetson Nano, recorremos el repo y vemos en la ruta python/examples el fichero imagenet.py. Se trata de un programa para reconocer animales y clasificarlos con un porcentaje de acierto, para ello captura la imagen de una cámara CSI.
+En el siguiente [repositorio ](https://github.com/dusty-nv/jetson-inference) se encuentran diversos ejemplos de Deep Learning para la Nvidia Jetson Nano, recorremos el repo y vemos en la ruta python/examples el fichero [imagenet.py](https://github.com/dusty-nv/jetson-inference/blob/master/python/examples/imagenet.py). Se trata de un programa para reconocer animales y clasificarlos con un porcentaje de acierto, para ello captura la imagen de una cámara CSI.
 Modificamos dicho archivo para eliminar la detección, solo queremos capturar la imagen.
 
 Dicho fichero es el siguiente [simpleCameraNvidia.py](https://github.com/jmvega/tfg-amariscal/blob/main/simpleCameraNvidia.py)
