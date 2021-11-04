@@ -1,11 +1,9 @@
 # Nvidia Jetson Nano
 ![](https://m.media-amazon.com/images/I/51jt-o2nDAL._AC_SL1000_.jpg)
 
-Descargamos la imagen de Ubuntu 18 para Jetson Nano:
+Descargamos la [imagen](https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit#write) de Ubuntu 18 para Jetson Nano.
 
-https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit#write
-
-La cargamos es la tarjeta SD con el programa BalenaEtcher
+La cargamos es la tarjeta SD con el programa BalenaEtcher.
 
 Tras iniciar e instalar Ubuntu, habilitamos SSH para poder conectarse remotamente a la placa.
 
@@ -89,8 +87,7 @@ sudo systemctl start vncserver@1
 </pre>
 
 Utilizando Remmina nos conectamos a 192.168.1.XXX:5901
-
-Fuente: https://forums.developer.nvidia.com/t/how-to-setup-tigervnc-on-jetson-nano/174244
+[Fuente](https://forums.developer.nvidia.com/t/how-to-setup-tigervnc-on-jetson-nano/174244)
 
 ### Instalación de PyTorch
 
@@ -151,11 +148,9 @@ Vemos que aparentemente el frame rate es 120 fps.
 
 A continuación queremos tener acceso a la cámara desde Python y no desde un comando de terminal
 
-Clonamos el siguiente repositorio:
+Clonamos el siguiente [repositoio](https://github.com/JetsonHacksNano/CSI-Camera):
 
-https://github.com/JetsonHacksNano/CSI-Camera
-
-y ejecutamos el fichero simple_camera.py
+y ejecutamos el fichero [simple_camera.py](https://github.com/JetsonHacksNano/CSI-Camera/blob/master/simple_camera.py)
 
 [simpleCameraOpenCV.py](https://github.com/jmvega/tfg-amariscal/blob/main/simpleCameraOpenCV.py)
 
@@ -163,9 +158,7 @@ En este programa se está utilizando OpenCV para capturar la imagen de la cámar
 
 Seguimos investigando para capturar la imagen desde Python sin ese delay.
 
-En el siguiente repositorio https://github.com/dusty-nv/jetson-inference
-
-se encuentran diversos ejemplos de Deep Learning para la Nvidia Jetson Nano, recorremos el repo y vemos en la ruta python/examples el fichero imagenet.py. Se trata de un programa para reconocer animales y clasificarlos con un porcentaje de acierto, para ello captura la imagen de una cámara CSI.
+En el siguiente [repositorio ](https://github.com/dusty-nv/jetson-inference) se encuentran diversos ejemplos de Deep Learning para la Nvidia Jetson Nano, recorremos el repo y vemos en la ruta python/examples el fichero imagenet.py. Se trata de un programa para reconocer animales y clasificarlos con un porcentaje de acierto, para ello captura la imagen de una cámara CSI.
 Modificamos dicho archivo para eliminar la detección, solo queremos capturar la imagen.
 
 Dicho fichero es el siguiente: 
@@ -187,8 +180,6 @@ sudo ldconfig
 </pre>
 
 Lo ejecutamos y observamos que ese delay no existe, esto puede deberse a que en vez de usar OpenCV aprovecha los NVIDIA TensorRT que dispone la placa.
-
-
 
 ### Probar un modelo preentrenado de un coche autónomo capaz de seguir una carretera
 
