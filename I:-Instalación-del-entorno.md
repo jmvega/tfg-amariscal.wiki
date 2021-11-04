@@ -191,7 +191,7 @@ sudo ldconfig
 
 Lo ejecutamos y observamos que ese delay no existe, esto puede deberse a que en vez de usar OpenCV aprovecha los NVIDIA TensorRT que dispone la placa.
 
-¿Qué resolución deberíamos usar, 1920x1080 o 1280x720? ¿Y qué frame rate?
+¿Qué resolución deberíamos usar, 1920x1080 o 1280x720 o 640x480? ¿Y qué frame rate?
 
 ### Probar un modelo preentrenado de un coche autónomo capaz de seguir una carretera
 
