@@ -127,6 +127,12 @@ sudo python setup.py install --plugins
 ### Configuración y prueba de la cámara CSI IMX219-77
 ![](https://m.media-amazon.com/images/I/71u6OTpWatL._AC_SX450_.jpg)
 
+Según especificaciones de la siguiente [página](https://www.seeedstudio.com/IMX219-77-Camera-77-FOV-Applicable-for-Jetson-Nano-p-4608.html):
+La cámara alcanza 30 fps para resolución QSXGA (2560x2048).
+
+Según especificaciones de la siguiente [página](https://botland.store/nvidia/16894-arducam-imx219-8mpx-14camera-for-nvidia-jetson-nano-m12-noir-arducam-b0187-5904422345112.html):
+La cámara alcanza 30 fps para 8 Mpx, 60 fps para 1920x1080 y 180 fps para 1280x720.
+
 Con el siguiente comando, que viene ya preinstalado, vemos la cámara en resolución 1920x1080:
 <pre>
 nvgstcapture-1.0 --image-res=4
@@ -142,7 +148,7 @@ bitrate = 4000000
 Encoder Profile = High
 Encoder control-rate = 1
 Encoder EnableTwopassCBR = 0
-Output Stream W = 1920 H = 1080 
+Output Stream W = 1280 H = 720
 Frame Rate = 120.000005 
 </pre>
 
@@ -156,7 +162,7 @@ Clonamos el siguiente [repositorio](https://github.com/JetsonHacksNano/CSI-Camer
 
 En este programa se está utilizando OpenCV para capturar la imagen de la cámara. Observamos que el vídeo igual de fluido que con el comando, pero con un cierto delay. La salida del comando indica lo [siguiente](https://github.com/jmvega/tfg-amariscal/blob/main/outCameraOpenCV.txt):
 <pre>
-Output Stream W = 1920 H = 1080
+Output Stream W = 1280 H = 720 
 Frame Rate = 120.000005 
 </pre>
 
@@ -186,6 +192,8 @@ sudo ldconfig
 </pre>
 
 Lo ejecutamos y observamos que ese delay no existe, esto puede deberse a que en vez de usar OpenCV aprovecha los NVIDIA TensorRT que dispone la placa.
+
+¿Qué resolución deberíamos usar, 1920x1080 o 1280x720? ¿Y qué frame rate?
 
 ### Probar un modelo preentrenado de un coche autónomo capaz de seguir una carretera
 
