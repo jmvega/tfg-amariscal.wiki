@@ -128,27 +128,66 @@ sudo python setup.py install --plugins
 </pre>
 
 
-### Probar estimación de posición humana mediante NVIDIA TensorRT:
 
-https://github.com/NVIDIA-AI-IOT/trt_pose
+### Configuración y prueba de la cámara CSI IMX219-77
+![](https://m.media-amazon.com/images/I/71u6OTpWatL._AC_SX450_.jpg)
 
-
-
-
-### Configuración de la camara CSI
+Con el siguiente comando, que viene ya preinstalado, vemos la cámara en resolución 1920x1080:
 <pre>
-git clone https://github.com/NVIDIA-AI-IOT/jetcam
-cd jetcam
-sudo python3 setup.py install
+nvgstcapture-1.0 --image-res=4
 </pre>
 
-### Probar cámara
+Y obtenemos la siguiente imagen:
+
+![](https://raw.githubusercontent.com/jmvega/tfg-amariscal/main/resources/imageCSICamera.jpg)
+
+Observamos que el video es muy fluido, en el fichero outNvgstacpture.txt hemos almacenado la salida de dicho comando:
+<pre>
+Output Stream W = 1920 H = 1080 
+Frame Rate = 120.000005 
+</pre>
+
+Vemos que aparentemente el frame rate es 120 fps.
+
+A continuación queremos tener acceso a la cámara desde Python y no desde un comando de terminal
+
+Clonamos el siguiente repositorio:
+
+https://github.com/JetsonHacksNano/CSI-Camera
+
+y ejecutamos el fichero simple_camera.py
+
+[simpleCameraOpenCV.py](https://github.com/jmvega/tfg-amariscal/blob/main/simpleCameraOpenCV.py)
+
+En este programa se está utilizando OpenCV para capturar la imagen de la cámara. Observamos que el vídeo igual de fluido que con el comando, pero con un cierto delay. 
+
+Seguimos investigando para capturar la imagen desde Python sin ese delay.
+
+En el siguiente repositorio https://github.com/dusty-nv/jetson-inference
+
+se encuentran diversos ejemplos de Deep Learning para la Nvidia Jetson Nano, recorremos el repo y vemos en la ruta python/examples el fichero imagenet.py. Se trata de un programa para reconocer animales y clasificarlos con un porcentaje de acierto, para ello captura la imagen de una cámara CSI.
+Modificamos dicho archivo para eliminar la detección, solo queremos capturar la imagen.
+
+Dicho fichero es el siguiente: 
+[simpleCameraNvidia.py](https://github.com/jmvega/tfg-amariscal/blob/main/simpleCameraNvidia.py)
+
+Para poder ejecutarlo necesitamos compilar el proyecto jetson-inference:
 
 <pre>
-from jetcam.csi_camera import CSICamera
-
-camera = CSICamera(width=224, height=224, capture_width=1080, capture_height=720, capture_fps=30)
+sudo apt-get update
+sudo apt-get install git cmake libpython3-dev python3-numpy
+git clone --recursive https://github.com/dusty-nv/jetson-inference
+cd jetson-inference
+mkdir build
+cd build
+cmake ../
+make -j$(nproc)
+sudo make install
+sudo ldconfig
 </pre>
+
+Lo ejecutamos y observamos que ese delay no existe, esto puede deberse a que en vez de usar OpenCV aprovecha los NVIDIA TensorRT que dispone la placa.
+
 
 
 ### Probar un modelo preentrenado de un coche autónomo capaz de seguir una carretera
@@ -156,3 +195,11 @@ camera = CSICamera(width=224, height=224, capture_width=1080, capture_height=720
 Se trata de un notebook en Python
 
 https://github.com/NVIDIA-AI-IOT/jetracer
+
+### TODO
+
+### Probar estimación de posición humana mediante NVIDIA TensorRT:
+
+https://github.com/NVIDIA-AI-IOT/trt_pose
+
+### TODO
