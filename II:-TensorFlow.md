@@ -15,3 +15,5 @@ cpu=$((CPU_temp/1000))
 gpu=$((GPU_temp/1000))
 
 alias temp="source ~/.bashrc && echo CPU: $cpu GPU: $gpu"
+
+2021-11-17 22:16:42.180100: W tensorflow/core/common_runtime/bfc_allocator.cc:274] Allocator (GPU_0_bfc) ran out of memory trying to allocate 16.00MiB with freed_by_count=0. The caller indicates that this is not a failure, but may mean that there could be performance gains if more memory were available.
