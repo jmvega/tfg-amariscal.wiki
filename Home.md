@@ -2,6 +2,6 @@
 
 # Desarrollo 
 
-[Octubre 2021](https://github.com/jmvega/tfg-amariscal/wiki/I:-Instalaci%C3%B3n-del-entorno)
+[Octubre 2021](https://github.com/jmvega/tfg-amariscal/wiki/Octubre-2021)
 
-[Noviembre 2021](https://github.com/jmvega/tfg-amariscal/wiki/II:-TensorFlow)
+[Noviembre 2021](https://github.com/jmvega/tfg-amariscal/wiki/Noviembre-2021)
