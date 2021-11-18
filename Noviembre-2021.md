@@ -1,4 +1,4 @@
-1. [Instalación de Tensorflow y probarlo para detectar un semáforo](https://github.com/jmvega/tfg-amariscal/blob/main/docs/Tensorflow.md)
+1. [Instalación de TensorFlow y probarlo para detectar un semáforo](https://github.com/jmvega/tfg-amariscal/blob/main/docs/Tensorflow.md)
 
 2. [Temperatura Jetson Nano](https://github.com/jmvega/tfg-amariscal/blob/main/docs/Temperature.md)
 
