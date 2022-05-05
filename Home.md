@@ -1,4 +1,4 @@
-![](https://m.media-amazon.com/images/I/51jt-o2nDAL._AC_SL1000_.jpg)
+<img src="https://raw.githubusercontent.com/jmvega/tfg-amariscal/main/resources/robot.jpg" width="1026" height="736" />
 
 # Desarrollo 
 
