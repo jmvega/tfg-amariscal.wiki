@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/jmvega/tfg-amariscal/main/memoria/figs/robot.jpg" width="1026" height="736" />
+<img src="https://raw.githubusercontent.com/jmvega/tfg-amariscal/main/memoria/figs/robot.jpg" width="1026" height="636" />
 
 # Desarrollo 
 
